@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carla - Cat Sitter</title>
+  <style>
+    :root {
+      --primary: #4a7c2c;
+      --primary-light: #e9f3e2;
+      --accent: #f5b301;
+      --text: #2c2c2c;
+      --muted: #666;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #e2e5e9;
+      --notice-bg: #fffdf0;
+      --notice-border: #f2d024;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+
+    .btn-link {
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 960px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Profile Section */
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .profile-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-light);
+    }
+
+    .profile-title h2 {
+      font-size: 2rem;
+      margin-bottom: 4px;
+    }
+
+    .stars {
+      color: var(--accent);
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+    }
+
+    .rating-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .badges {
+      font-size: 1.5rem;
+      margin-top: 4px;
+    }
+
+    .bio p {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+
+    /* Notice Box */
+    .notice {
+      margin-top: 20px;
+      background: var(--notice-bg);
+      border-left: 5px solid var(--notice-border);
+      padding: 14px 18px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .notice-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #111;
+      color: #fff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* Reviews Summary */
+    .reviews-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-box {
+      text-align: center;
+      min-width: 140px;
+    }
+
+    .score-number {
+      font-size: 2.6rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .score-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .bars {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      background: #eee;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .bar-pct {
+      width: 42px;
+      text-align: right;
+      color: var(--muted);
+    }
+
+    /* Review Cards */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #fff;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .review-author {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .review-date {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .review-votes {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .review-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .review-form label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .review-form input[type="text"],
+    .review-form input[type="email"],
+    .review-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .review-form textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .btn-submit {
+      align-self: flex-start;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.92;
+    }
+
+    /* Tags (Services & Zones) */
+    .tag-group {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      background: #23272a;
+      color: #d9dde0;
+      padding: 36px 24px 24px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    footer h4 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    footer a {
+      color: #b7d79d;
+    }
+
+    footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-bottom {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid #3a4045;
+      text-align: center;
+      color: #9aa0a6;
+      font-size: 0.85rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .powered {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1><a href="https://www.lecatedogsitter.it/">Cat Sitter</a></h1>
+        <p>Per Passione</p>
+      </div>
+   
+    </div>
+  </header>
+
+  <main>
+    <!-- Profile Card -->
+    <section class="card">
+      <div class="profile-header">
+        <img src="https://www.lecatedogsitter.it/wp-content/uploads/2024/09/Tata-Carla.jpeg" alt="Carla - Cat Sitter" class="profile-img">
+        <div class="profile-title">
+          <h2>Carla</h2>
+          <div class="rating-inline">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>(22 recensioni dei clienti)</span>
+          </div>
+          <div class="badges" title="Gatti e cura delle piante">&#128049; &#129716;</div>
+        </div>
+      </div>
+
+      <div class="bio">
+        <p>Benvenuti nel mio profilo! Sono Carla e la mia grande passione per gli animali, in particolare per i gatti, mi accompagna da sempre. Vivo con un bellissimo gatto nero e ho diverse piante, sia da interno che da esterno. Ho accumulato esperienza prendendomi cura dei gatti di amici e conoscenti, oltre che dei miei, così nel tempo ho trasformato questa mia passione in una seconda attività che svolgo con grande gioia e soddisfazione.</p>
+        <p>Ho fatto esperienza nella somministrazione di blande terapie e iniezioni sottocute (ad esempio insulina), quindi potete stare tranquilli se il vostro micio necessita di attenzioni particolari.</p>
+        <p>Quando sarete lontani da casa mi occuperò dei vostri gatti come fossero i miei: in base alle loro attitudini li farò giocare, li coccolerò, li spazzolerò, sempre nel rispetto delle loro esigenze, assicurandomi che non sentano troppo la vostra mancanza. Vi terrò aggiornati con foto e video a tutti i miei passaggi, e se lo desiderate, possiamo fare anche delle videochiamate per farvi sentire più vicini!</p>
+        <p>A presto!</p>
+      </div>
+
+      <div class="notice">
+        
+      
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="card" id="recensioni">
+      <h3 class="section-title">Recensioni (22)</h3>
+      <div class="powered">
+        22 recensioni per Carla &middot; Powered by <a href="https://wordpress.org/plugins/customer-reviews-woocommerce/">Customer Reviews for WooCommerce</a>
+      </div>
+
+      <div class="reviews-summary">
+        <div class="score-box">
+          <div class="score-number">5,0</div>
+          <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="score-count">Basato su 22 recensioni</div>
+        </div>
+        <div class="bars">
+          <div class="bar-row"><span>5 &#9733;</span><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div><span class="bar-pct">100%</span></div>
+          <div class="bar-row"><span>4 &#9733;</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span class="bar-pct">0%</span></div>
+          <div class="bar-row"><span>3 &#9733;</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span class="bar-pct">0%</span></div>
+          <div class="bar-row"><span>2 &#9733;</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span class="bar-pct">0%</span></div>
+          <div class="bar-row"><span>1 &#9733;</span><div class="bar-track"><div class="bar-fill" style="width: 0%;"></div></div><span class="bar-pct">0%</span></div>
+        </div>
+      </div>
+
+      <div class="review-list">
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Erica <span class="review-date">&ndash; 19/05/2026</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla è ormai un supporto irrinunciabile. Sempre disponibile, gentilissima e attenta. Si è presa cura del mio gatto con premura e dolcezza, facendomi sentire sempre tranquilla. Super consigliata!</p>
+          <div class="review-votes"><span>&#128077; (0)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Nicorov <span class="review-date">&ndash; 19/12/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ci siamo trovati molto bene con Carla, attenta e sempre pronta ad ascoltare le necessità di Sultano e sempre disponibile anche quando - purtroppo - il preavviso è poco.
+Grazie Carla!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Marco <span class="review-date">&ndash; 16/12/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla è diventata ormai il nostro punto di riferimento ogni volta che dobbiamo andare via. Sapere di lasciare il piccolo Sirius in buone mani, rende tutto più semplice e rende lui molto felice. Inoltre Carla ci tiene aggiornati con foto e video ad ogni passaggio ed è estremamente flessibile per quanto riguarda gli orari.
+Sirius non è l'unico ad essere contento, anche le piante in balcone questa estate hanno prosperato grazie alle cure di Carla.
+Grazie di tutto &#10084;&#10084;</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Francesca <span class="review-date">&ndash; 03/09/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla super! Si prende cura del mio Antonello come se fosse suo, e lui la adora. Quando c'è lei non ho pensieri e sono sicura che il mio micione starà bene. È stata un'ottima consigliera anche su alcuni temi comportamentali. Grazie Carla!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Ivano Giorgio Capra <span class="review-date">&ndash; 17/08/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ottima esperienza. I miei 3 gatti sono stati accuditi alla perfezione. Mi sono pentito di non averla chiamata prima. Carla è stata bravissima. Per il futuro farò sicuramente affidamento su di lei.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Silvia <span class="review-date">&ndash; 17/08/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ho affidato i miei tre gatti a Carla a giugno e ad agosto e mi sono trovata davvero benissimo. È una persona affidabile e dolce, molto attenta anche con la mia micia più anziana che ha bisogno di qualche piccola cura in più. Mi ha sempre mandato video e aggiornamenti, così sono stata tranquilla per tutta la vacanza. Al mio ritorno i gatti erano sereni e la casa in ordine. Non potevo chiedere di meglio, la consiglio davvero di cuore!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Caterina <span class="review-date">&ndash; 26/06/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla segue i miei gatti da più o meno 3 mesi. Devo dire che è una persona squisita, dolcissima e gentilissima. Oltre a prendersi scrupolosamente cura dei miei due micioni mi ha anche salvato quando sono rimasta chiusa fuori casa di sabato sera rendendosi disponibile a darmi le chiavi tornando apposta da dove era. Perciò la considero una persona molto affidabile e su cui poter contare in ogni situazione inutile dire che i miei gatti la amano e io sono felice quando vado via di lasciarli nelle sue ottime mani.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Emanuele <span class="review-date">&ndash; 05/06/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ho chiesto a Carla di accudire i miei due mici per un breve periodo ad inizio maggio 2025. I gatti seguono una dieta casalinga a causa di alcune patologie e Carla si è occupata di preparare i pasti secondo le istruzioni con competenza, pazienza ed attenzione, passando a casa mattina e sera. Ha accudito i mici in modo impeccabile, occupandosi di cibo e pulizia lettiera, con l'approccio di una persona che conosce molto bene i comportamenti ed le attitudini dei piccoli felini. Seria, disponibile ed affidabile. Super consigliata!</p>
+          <div class="review-votes"><span>&#128077; (0)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Simona <span class="review-date">&ndash; 03/04/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Rimasti senza la nostra storica cat sitter che per problemi personali non ha più potuto occuparsi dei nostri due mici, eravamo molto preoccupati perché spesso siamo via e non sempre possiamo portarli con noi.
+Ho avuto il contatto di Carla tramite il sito e dopo aver parlato con una delle fondatrici che mi ha spiegato come sono organizzati i servizi di pet sitter l'ho contattata telefonicamente. Già al telefono mi sono resa conto di come Carla potesse essere la persona ideale per noi.
+L'incontro di persona ha pienamente confermato questa impressione molto positiva. I miei mici l'hanno subito accolta con familiarità e si sono lasciati coccolare.
+Quando siamo via Carla si occupa di loro con attenzione ed in modo amorevole.
+Mi sento miracolata per averla incontrata e sono assolutamente serena ogni qualvolta le lascio i miei pelosetti.
+Grazie Carla!!!!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Francesca <span class="review-date">&ndash; 20/03/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ho avuto il piacere di affidare la mia gattina alle cure di Carla mentre ero fuori per lavoro, e non potevo fare scelta migliore! Di solito la mia micia è piuttosto schiva con gli estranei, ma con lei si è sentita subito a suo agio. Ogni giorno ho ricevuto foto e video che mi hanno permesso di vedere con i miei occhi quanto fosse serena e coccolata. È la prima volta che sento davvero di lasciare il mio micio in buone mani, e per questo non posso che consigliarla a chiunque cerchi una persona affidabile, premurosa e attenta alle esigenze dei nostri amici a quattro zampe. Grazie di cuore!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Vera <span class="review-date">&ndash; 12/03/2025</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Persona squisita e solare, precisa nell'accudire gli animali, competente e amorevole. Brava anche a relazionare con puntualità quelli che svolge. Anche il mio gatto se sapesse scrivere potrebbe solo confermare e dire anche di meglio.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Claudia <span class="review-date">&ndash; 19/12/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla è stata bravissima con i miei due gatti, era la prima volta che se ne prendeva cura e li ha conquistati. Con lei sto senza pensieri!! Grazie Tata Carla</p>
+          <div class="review-votes"><span>&#128077; (2)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Cinzia <span class="review-date">&ndash; 29/11/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Siamo stati felicissimi di aver avuto Carla che, con passione e dedizione si è presa cura dei nostri 6 gatti e delle mie piantine di basilico! Carla è una ragazza di bella presenza, affidabile al 100x100 con tanta iniziativa e pazienza! Sicuramente ormai sarà la tata dei nostri gatti! Solo 5 stelle si possono mettere? Carla ne merita almeno 10!!!!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Claudia <span class="review-date">&ndash; 03/11/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Quando Carla è entrata in casa per la prima volta, io e la mia gatta Magò, l'abbiamo scelta ed è stata veramente una bella scoperta.
+La mia gatta ventenne però ha iniziato a non stare bene e, invece di venire per qualche breve week end visto che non potevo assentarmi molto, Carla è venuta a casa per aiutarmi a curare Magò che si faceva fare le flebo in tutta tranquillità con tutta la pazienza e l'attenzione di Carla.
+Presenza gentile e affettuosa con la gatta e di aiuto e vicinanza con la sua mamma.
+Io e Magò siamo state fortunate e grate di avere accanto una figura così disponibile, preparata, attenta e premurosa.
+Consigliata subito anche ad una mia amica.
+Grazie, Carla.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Valentina <span class="review-date">&ndash; 23/10/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Grazie ad un'amica in comune ti ho conosciuta, e per me è stata una gioia immensa di averti conosciuta.
+Da subito ho notato la sua bravura la serietà, la pulizia, l'amore, la dedizione, le attenzioni e semplicità che ha mostrato nei miei confronti e soprattutto nei confronti del mio micio pelosetto. Ogni giorno foto, messaggi o video, o videochiamate o vocali, ed ogni volta ero sempre contenta, serena e soddisfatta per le attenzioni, cura, giochi amore ed affetto nei confronti del mio peloso.
+Cos'altro potevo aspettarmi di più?
+Anzi superato di non so quanto le mie aspettative.
+La consiglio vivamente e scommetto che anche il mio micio la penserà allo stesso modo.
+Sicuramente sarà contento di rivedere te e il tuo micetto quanto prima.
+Un caloroso saluto, un grande abbraccio e un enorme grazie</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">jbellavita <span class="review-date">&ndash; 22/10/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla è bravissima, con il nostro Poldo che ha bisogno di fare le iniezioni due volte al giorno è sempre molto puntuale, anzi arriva prima per passare un po' di tempo con lui: gli fa le coccole e lo tratta bene come se fosse il suo gatto. Ci manda sempre tanti messaggi per farci sapere come sta Poldo e quindi quando lo lasciamo nelle sue mani, siamo molto tranquilli. Sempre cordiale e gentile è veramente un piacere poter contare su di lei. Consigliatissima.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Luana Alice <span class="review-date">&ndash; 12/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Quest'estate ci siamo affidati a Carla per le nostre gattone di 17 e 18 anni, al nostro ritorno le abbiamo trovate in splendida forma e super viziate.
+Carla le ha trattate da vere principesse.
+Ad ogni passaggio che faceva da loro ci aggiornava con foto e video.
+Abbiamo passato giorni sereni sapendo che erano in ottime mani.
+Anche le piante sono state accudite in maniera esemplare.
+Sicuramente ci rivolgeremo a Carla per le prossime vacanze.
+Davvero una bella persona &#10084;</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Daniele <span class="review-date">&ndash; 11/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Abbiamo scoperto Carla grazie alla nostra catsitter Antonella che si è lasciata aiutare con il nostro gattino per il troppo lavoro.
+È stata una piacevole scoperta, è molto attenta e preparata.
+Durante la visita giocava anche molto con il nostro gatto e ci forniva anche molti video.
+Siamo completamente soddisfatti e la consigliamo vivamente!</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Carlo <span class="review-date">&ndash; 11/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">carla è stata una scoperta quest'anno, è una certezza! Ha collaborato con tataAntonellaDF per il nostro gattino e sono state super efficienti. Si è dimostrata Affidabile, seria, disponibile, sa come trattare con i gatti, simpatica e super affidabile.
+Consigliatissima</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Patrizia <span class="review-date">&ndash; 11/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla si è presa cura dei nostri 3 gatti durante le vacanze estive. Da subito ha tenuto nei loro confronti un comportamento rispettoso e delicato, senza voler forzare a tutti i costi interazioni. È molto scrupolosa nella pulizia delle lettiere ma va oltre la semplice somministrazione di cibo e pulizia, è evidente che ci tiene a instaurare un buon rapporto cercando di andare incontro alle loro tendenze. Nel nostro caso è riuscita a conquistare la fiducia di Minù e di Leruà, due gatti solitamente diffidenti, che nn si fanno vedere quando ci sono estranei. Verso la fine della vacanza abbiamo ricevuto video di Minù, assolutamente tranquilla e rilassata, in braccio a Carla. Da consulente della Relazione Felina diplomata SIUA, la raccomando senza il minimo dubbio, potete stare tranquilli di lasciare i vostri pelosetti in ottime mani!
+P.s. ha anche evitato la debacle del nostro "orticello urbano" sottoposto al caldo torrido di agosto, annaffiandolo con regolarità</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Tiziana <span class="review-date">&ndash; 11/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Ho incontrato una persona splendida. Carla ha accudito il mio micio quest'estate con amore e dedizione. Per la prima volta ho visto la differenza con altre persone prima di lei. Penso di aver trovato un punto di riferimento importante per il mio gatto ma anche per me perché mi fido ciecamente. Stava con lui, lo faceva giocare, ha ricreato in casa un po' l'atmosfera quotidiana per metterlo a suo agio. Ormai farà parte della nostra famiglia. Grazie grazie Carla.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+
+        <article class="review-item">
+          <div class="review-top">
+            <div class="review-author">Antonella <span class="review-date">&ndash; 11/09/2024</span></div>
+            <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          </div>
+          <p class="review-text">Carla quest'estate mi ha salvato la vita! Sono anche io una Cat Sitter e Carla è anche una mia cliente.
+Quest'estate mi ha aiutata alcuni giorni con dei miei clienti che non riuscivo a gestire a causa del troppo carico di lavoro, oltre ad essere stata molto seria nei miei confronti, è stata anche molto brava e amorevole con i gatti che ha accudito, io stessa ho avuto modo di prendere spunto da alcune sue abitudini e giochi da fare con i gatti.
+Adesso che sono in vacanza, le ho affidato i miei 5 gatti, li ha conquistati tutti subito e ha portato anche il mio piccolino a fare una seduta di agopuntura. Ogni giorno manda reportage e io posso vedere quanto sono tranquilli e sereni i miei amori. Che dire?! È la prima volta che affido i miei gatti a qualcuno e che mi sento molto tranquilla. Grazie Carla, sei veramente preziosa.</p>
+          <div class="review-votes"><span>&#128077; (1)</span><span>&#128078; (0)</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Add Review Form -->
+    <section class="card">
+      <h3 class="section-title">Aggiungi una recensione</h3>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">
+        Il tuo indirizzo email non sarà pubblicato. I campi obbligatori sono contrassegnati *
+      </p>
+      <form class="review-form" onsubmit="event.preventDefault(); alert('Modulo dimostrativo: per inviare una recensione accedi al sito originale.');">
+        <div>
+          <label>La tua valutazione</label>
+          <div class="stars" style="color: #bbb;">&#9734;&#9734;&#9734;&#9734;&#9734;</div>
+        </div>
+        <div>
+          <label for="comment">La tua recensione *</label>
+          <textarea id="comment" required></textarea>
+        </div>
+        <div>
+          <label for="author">Nome *</label>
+          <input type="text" id="author" required>
+        </div>
+        <div>
+          <label for="email">Email *</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="save-info">
+          <label for="save-info" style="font-weight: 400; margin: 0;">Salva il mio nome, email e sito web in questo browser per la prossima volta che commento.</label>
+        </div>
+        <button type="submit" class="btn-submit">Invia</button>
+      </form>
+    </section>
+
+    <!-- Services and Zones -->
+    <section class="card">
+      <h3 class="section-title">Servizi offerti e Zone</h3>
+      <div>
+        <strong>Servizi:</strong>
+        <div class="tag-group">
+          <a class="tag" href="https://www.lecatedogsitter.it/servizi/annaffiatura-piante/">Annaffiatura piante</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/servizi/blande-terapie/">Blande Terapie</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/servizi/cat-sitting/">Cat Sitting</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px;">
+        <strong>Zone coperte:</strong>
+        <div class="tag-group">
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/bicocca/">Bicocca</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/bresso/">Bresso</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/brugherio/">Brugherio</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/carugate/">Carugate</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/cernusco-s-n/">Cernusco S/N</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/cimiano/">Cimiano</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/cinisello-balsamo/">Cinisello Balsamo</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/citta-studi/">Città Studi</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/cologno-monzese/">Cologno Monzese</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/crescenzago/">Crescenzago</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/gorla/">Gorla</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/lambrate/">Lambrate</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/loreto/">Loreto</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/milano-san-felice/">Milano San Felice</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/pioltello/">Pioltello</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/quartiere-adriano/">Quartiere Adriano</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/segrate/">Segrate</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/sesto-san-giovanni/">Sesto San Giovanni</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/turro/">Turro</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/vignate/">Vignate</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/vimodrone/">Vimodrone</a>
+          <a class="tag" href="https://www.lecatedogsitter.it/zone-pet-sitting/fulvio-testi/">Fulvio Testi</a>
+        </div>
+      </div>
+
+      <p style="margin-top: 20px; font-size: 0.9rem; color: var(--muted);">
+        <a href="https://www.lecatedogsitter.it/membership-login/">Attiva l'account &middot; Clicca per accedere</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Le Cat e Dog Sitter</h4>
+        <p>Le Cat e Dog Sitter sono interessate alla qualità e non alla quantità: si entra a far parte del gruppo perché si ha la giusta esperienza e la giusta empatia con gli animali, il cui benessere viene prima di tutto.</p>
+      </div>
+
+      <div>
+        <h4>Info e Contatti</h4>
+        <ul>
+          <li><a href="tel:+393473339050">347 333 9050</a> (tutti i giorni dalle 9.00 alle 19.00)</li>
+          <li><a href="tel:+393280497416">328 049 7416</a> (tutti i giorni dalle 9.00 alle 19.00)</li>
+          <li><a href="https://api.whatsapp.com/send?phone=+393473339050">Whatsapp</a></li>
+          <li><a href="http://m.me/1398352003783867">Messenger</a></li>
+          <li><a href="mailto:info@lecatedogsitter.it">info@lecatedogsitter.it</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Link utili</h4>
+        <ul>
+          <li><a href="https://www.lecatedogsitter.it/faq/">F.A.Q.</a></li>
+          <li><a href="https://www.lecatedogsitter.it/privacy-policy/">Informativa Trattamento dati personali e Cookies Policy</a></li>
+          <li><a href="https://www.lecatedogsitter.it/regolamento-e-condizioni-del-servizio/">Regolamento e condizioni del servizio</a></li>
+          <li><a href="https://www.lecatedogsitter.it/pubblicita/">Pubblicità</a></li>
+          <li><a href="https://www.lecatedogsitter.it/area-riservata-pet-sitter/">AREA RISERVATA PET SITTER</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      All rights reserved &middot; Made with &#10084; by Wolfroxolo
+    </div>
+  </footer>
+
+</body>
+</html>
